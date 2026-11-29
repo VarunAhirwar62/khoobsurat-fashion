@@ -58,3 +58,9 @@ export const CATEGORIES = [
   { slug: "traditional-wear", name: "Traditional Wear", blurb: "Festive heritage", tone: ["#EBD9BE", "#7A5A3C"] },
   { slug: "new-arrivals", name: "New Arrivals", blurb: "Just in", tone: ["#F3E8D8", "#B08D57"] },
 ];
+// Admin panel se badli hui categories ko storefront mein laane ke liye (App.jsx isse use karta hai)
+const NEW_ARRIVALS_CATEGORY = CATEGORIES.find((c) => c.slug === "new-arrivals");
+export function setCategories(list) {
+  const next = [...list.filter((c) => c.slug !== "new-arrivals"), NEW_ARRIVALS_CATEGORY];
+  CATEGORIES.splice(0, CATEGORIES.length, ...next);
+}

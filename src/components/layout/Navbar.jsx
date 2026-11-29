@@ -6,7 +6,7 @@ import { BRAND, CATEGORIES } from "../../config/brand";
 import { useCart } from "../../context/CartContext";
 import { useWishlist } from "../../context/WishlistContext";
 
-const NAV_ITEMS = [
+const getNavItems = () => [
   { name: "Home", to: "/" },
   ...CATEGORIES.map((c) => ({ name: c.name, to: `/category/${c.slug}` })),
   { name: "Book Appointment", to: "/book-appointment" },
@@ -51,6 +51,7 @@ export default function Navbar() {
   const { pathname } = useLocation();
   const { count: cartCount } = useCart();
   const { ids: wishlistIds } = useWishlist();
+  const NAV_ITEMS = getNavItems();
 
   useEffect(() => {
     setMenuOpen(false);
