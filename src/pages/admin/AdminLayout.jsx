@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { LayoutDashboard, ShoppingBag, Package, Tags, CalendarCheck, Menu, X, Store, LogOut } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { BRAND } from "../../config/brand";
+import { LayoutDashboard, ShoppingBag, Package, Tags, CalendarCheck, Settings, Menu, X, Store, LogOut } from "lucide-react";
 
 const LINKS = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard, end: true },
@@ -10,6 +10,7 @@ const LINKS = [
   { to: "/admin/products", label: "Products", icon: Package },
   { to: "/admin/categories", label: "Categories", icon: Tags },
   { to: "/admin/bookings", label: "Appointments", icon: CalendarCheck },
+  { to: "/admin/settings", label: "Settings", icon: Settings },
 ];
 
 function SidebarContent({ user, onLogout }) {

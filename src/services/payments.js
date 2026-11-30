@@ -1,14 +1,5 @@
-// ONLINE PAYMENT KE LIYE ARCHITECTURE (abhi sirf COD chalu hai)
-//
-// Jab Razorpay (ya koi aur gateway) jodna ho:
-//  1. Netlify Function: order ka total DATABASE se leke gateway order banata hai.
-//     Gateway ki SECRET key sirf Netlify ke environment variables mein rahegi (browser mein kabhi nahi).
-//  2. Browser gateway ka checkout kholta hai (sirf public key id use hoti hai).
-//  3. Payment ke baad webhook / verify-function signature check karke
-//     orders.payment_status = 'paid' aur payment_ref set karta hai (service-role key sirf function mein).
-//  4. shop_settings.online_payments_enabled = true karne par create_order 'online' accept karega.
-//
-// Order table mein payment_method, payment_status, payment_ref columns pehle se hain.
+// COD aur UPI chalu hain. Gateway (Razorpay etc.) baad mein "online" ke taur par judega:
+// secret key sirf Netlify server-side, amount database se, webhook se payment_status = 'paid'.
 
 export const PAYMENT_METHODS = [
   {
@@ -18,17 +9,23 @@ export const PAYMENT_METHODS = [
     available: true,
   },
   {
+    id: "upi",
+    label: "Pay by UPI (QR code)",
+    description: "Scan a QR code or use any UPI app. Your order is confirmed after we verify the payment.",
+    available: true, // asli switch: admin Settings mein UPI on/off
+  },
+  {
     id: "online",
-    label: "Pay Online (UPI, Cards, Netbanking)",
+    label: "Pay Online (Cards, Netbanking)",
     description: "Coming soon.",
-    available: false, // gateway jodne par true karna
+    available: false, // gateway jodne par true
   },
 ];
 
 export async function initiatePayment(order, method) {
-  if (method === "cod") {
-    return { status: "pending", requiresAction: false };
+  if (method === "cod" || method === "upi") {
+    // UPI mein payment order success page par hoti hai (QR + UTR)
+    return { status: "pending", requiresAction: method === "upi" };
   }
-  // Yahan gateway ka flow aayega (upar ke steps).
   throw new Error("Online payment is not available yet.");
 }

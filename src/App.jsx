@@ -24,6 +24,10 @@ import Account from "./pages/Account";
 import BookAppointment from "./pages/BookAppointment";
 import StoreLocation from "./pages/StoreLocation";
 import Contact from "./pages/Contact";
+import Terms from "./pages/Terms";
+import Privacy from "./pages/Privacy";
+import RefundPolicy from "./pages/RefundPolicy";
+import ShippingPolicy from "./pages/ShippingPolicy";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import NotFound from "./pages/NotFound";
 import AdminLayout from "./pages/admin/AdminLayout";
@@ -33,6 +37,7 @@ import ProductsAdmin from "./pages/admin/ProductsAdmin";
 import ProductForm from "./components/admin/ProductForm";
 import CategoriesAdmin from "./pages/admin/CategoriesAdmin";
 import BookingsAdmin from "./pages/admin/BookingsAdmin";
+import SettingsAdmin from "./pages/admin/SettingsAdmin";
 
 const snapshot = () => JSON.stringify(CATEGORIES.map((c) => [c.slug, c.name, c.blurb]));
 
@@ -84,6 +89,10 @@ export default function App() {
                   <Route path="/book-appointment" element={<BookAppointment />} />
                   <Route path="/store" element={<StoreLocation />} />
                   <Route path="/contact" element={<Contact />} />
+                                    <Route path="/terms" element={<Terms />} />
+                  <Route path="/privacy" element={<Privacy />} />
+                  <Route path="/refund-policy" element={<RefundPolicy />} />
+                  <Route path="/shipping-policy" element={<ShippingPolicy />} />
 
                   <Route element={<ProtectedRoute />}>
                     <Route path="/account" element={<Account />} />
@@ -105,6 +114,7 @@ export default function App() {
                     <Route path="products/:id" element={<ProductForm />} />
                     <Route path="categories" element={<CategoriesAdmin />} />
                     <Route path="bookings" element={<BookingsAdmin />} />
+                    <Route path="settings" element={<SettingsAdmin />} />
                   </Route>
                 </Route>
               </Routes>

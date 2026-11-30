@@ -8,7 +8,7 @@ import { formatPrice } from "../../utils/pricing";
 const STATUSES = ["pending", "confirmed", "shipped", "delivered", "cancelled"];
 const PAYMENTS = ["pending", "paid", "failed", "refunded"];
 const dateFormat = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short" });
-
+const methodLabel = (m) => ({ cod: "Cash on Delivery", upi: "UPI (manual)", online: "Online" }[m] ?? m);
 export default function OrderDetailModal({ order, onClose, onUpdated }) {
   const [status, setStatus] = useState(order.status);
   const [payment, setPayment] = useState(order.paymentStatus);
@@ -75,7 +75,10 @@ export default function OrderDetailModal({ order, onClose, onUpdated }) {
             <div className="flex justify-between"><dt>Subtotal</dt><dd>{formatPrice(order.subtotal)}</dd></div>
             <div className="flex justify-between"><dt>Shipping</dt><dd>{order.shipping === 0 ? "Free" : formatPrice(order.shipping)}</dd></div>
             <div className="flex justify-between font-semibold"><dt>Total</dt><dd>{formatPrice(order.total)}</dd></div>
-            <div className="flex justify-between text-xs text-brown-light"><dt>Payment method</dt><dd>{order.paymentMethod === "cod" ? "Cash on Delivery" : "Online"}</dd></div>
+                       <div className="flex justify-between text-xs text-brown-light"><dt>Payment method</dt><dd>{methodLabel(order.paymentMethod)}</dd></div>
+            {order.paymentRef && (
+              <div className="flex justify-between text-xs"><dt>UPI reference (UTR)</dt><dd className="font-semibold">{order.paymentRef}</dd></div>
+            )}
           </dl>
         </section>
 
@@ -92,7 +95,7 @@ export default function OrderDetailModal({ order, onClose, onUpdated }) {
             <select value={payment} onChange={(e) => setPayment(e.target.value)} className={selectClass}>
               {PAYMENTS.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
-            <span className="mt-1 block text-xs text-brown-light">For Cash on Delivery, mark Paid after you receive the cash.</span>
+            <span className="mt-1 block text-xs text-brown-light">For COD, mark Paid after you receive the cash. For UPI, mark Paid only after the money shows in your bank or UPI app.</span>
           </label>
         </section>
 

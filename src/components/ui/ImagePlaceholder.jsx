@@ -1,5 +1,7 @@
-// Real image (src) ho to wo dikhata hai, warna gradient + motif pattern.
-// variant (0-3) se gallery ke placeholders alag dikhte hain.
+import { useEffect, useState } from "react";
+
+// Real image (src) ho to wo dikhata hai. Image na mile ya load fail ho to gradient + motif pattern.
+// variant (0-3): gallery ke placeholders alag dikhte hain. focus: object-position. priority: hero ke liye.
 const ANGLES = [145, 205, 115, 255];
 
 export default function ImagePlaceholder({
@@ -7,10 +9,26 @@ export default function ImagePlaceholder({
   alt = "",
   tone = ["#E8DCC8", "#C9AE82"],
   variant = 0,
+  focus,
+  priority = false,
   className = "",
 }) {
-  if (src) {
-    return <img src={src} alt={alt} loading="lazy" className={`h-full w-full object-cover ${className}`} />;
+  const [failed, setFailed] = useState(false);
+  useEffect(() => setFailed(false), [src]);
+
+  if (src && !failed) {
+    return (
+      <img
+        src={src}
+        alt={alt}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        decoding="async"
+        onError={() => setFailed(true)}
+        style={focus ? { objectPosition: focus } : undefined}
+        className={`h-full w-full object-cover ${className}`}
+      />
+    );
   }
 
   const v = variant % 4;

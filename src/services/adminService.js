@@ -69,6 +69,8 @@ export async function listOrders({ search = "", status = "", payment = "", page 
       status: o.status,
       paymentMethod: o.payment_method,
       paymentStatus: o.payment_status,
+      paymentref: o.payment_ref,
+      payment_submitted_at: o.payment_submitted_at,
       subtotal: Number(o.subtotal),
       shipping: Number(o.shipping_charge),
       total: Number(o.total),
@@ -227,4 +229,30 @@ export async function listBookings({ status = "", page = 1, pageSize = 20 }) {
 export async function updateBookingStatus(id, status) {
   const { error } = await supabase.from("bookings").update({ status }).eq("id", id);
   if (error) fail(error, "Could not update the appointment.");
+}
+/* ---------------- Settings (shipping + UPI) ---------------- */
+export async function getAdminSettings() {
+  const { data, error } = await supabase
+    .from("shop_settings")
+    .select("flat_shipping_charge, free_shipping_above, upi_enabled, upi_id, upi_payee_name")
+    .maybeSingle();
+  if (error || !data) fail(error ?? {}, "Could not load settings.");
+  return {
+    flatShipping: Number(data.flat_shipping_charge),
+    freeAbove: data.free_shipping_above != null ? Number(data.free_shipping_above) : null,
+    upiEnabled: Boolean(data.upi_enabled),
+    upiId: data.upi_id ?? "",
+    upiName: data.upi_payee_name ?? "",
+  };
+}
+
+export async function saveSettings(v) {
+  const { error } = await supabase.rpc("admin_update_settings", {
+    p_flat_shipping: Number(v.flatShipping),
+    p_free_above: v.freeAbove === "" ? null : Number(v.freeAbove),
+    p_upi_enabled: v.upiEnabled,
+    p_upi_id: v.upiId.trim() || null,
+    p_upi_name: v.upiName.trim() || null,
+  });
+  if (error) fail(error, "Could not save settings.");
 }

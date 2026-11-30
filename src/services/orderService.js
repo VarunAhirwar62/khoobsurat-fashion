@@ -7,13 +7,16 @@ export async function getShopSettings() {
   if (!isSupabaseConfigured) return null;
   const { data, error } = await supabase
     .from("shop_settings")
-    .select("flat_shipping_charge, free_shipping_above, online_payments_enabled")
+    .select("flat_shipping_charge, free_shipping_above, online_payments_enabled, upi_enabled, upi_id, upi_payee_name")
     .maybeSingle();
   if (error || !data) return null;
   return {
     flatShippingCharge: Number(data.flat_shipping_charge),
     freeShippingAbove: data.free_shipping_above != null ? Number(data.free_shipping_above) : null,
     onlinePaymentsEnabled: Boolean(data.online_payments_enabled),
+    upiEnabled: Boolean(data.upi_enabled),
+    upiId: data.upi_id ?? null,
+    upiPayeeName: data.upi_payee_name ?? null,
   };
 }
 
@@ -23,7 +26,7 @@ export async function placeOrder({ form, items, paymentMethod, idempotencyKey })
     throw new OrderError("Orders are not available right now. Please contact us on WhatsApp.");
   }
 
-  const { data, error } = await supabase.rpc("create_order", {
+  const { data, error } = await supabase.rpc("place_order", {
     p_customer: {
       name: form.name.trim(),
       email: form.email.trim(),
@@ -49,7 +52,7 @@ export async function placeOrder({ form, items, paymentMethod, idempotencyKey })
   });
 
   if (error) {
-    // P0001 = humare apne (safe) validation messages. Baaki errors user ko generic dikhte hain.
+    // P0001 = humare apne (safe) validation messages. Baaki errors generic dikhte hain.
     if (error.code === "P0001") throw new OrderError(error.message);
     throw new OrderError("We could not place your order. Please try again or contact us on WhatsApp.");
   }
@@ -63,4 +66,16 @@ export async function placeOrder({ form, items, paymentMethod, idempotencyKey })
     paymentMethod: data.payment_method,
     paymentStatus: data.payment_status,
   };
+}
+
+// Customer UPI payment ke baad apna UTR / reference number jama karta hai
+export async function submitUpiReference(orderId, reference) {
+  const { error } = await supabase.rpc("submit_upi_payment", {
+    p_order_id: orderId,
+    p_reference: reference.trim(),
+  });
+  if (error) {
+    if (error.code === "P0001") throw new OrderError(error.message);
+    throw new OrderError("Could not save the reference number. Please try again or send it to us on WhatsApp.");
+  }
 }

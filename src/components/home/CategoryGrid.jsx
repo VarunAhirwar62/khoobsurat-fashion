@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import ImagePlaceholder from "../ui/ImagePlaceholder";
 import SectionHeading from "../ui/SectionHeading";
 import { CATEGORIES } from "../../config/brand";
+import { CATEGORY_IMAGES } from "../../config/siteImages";
 
 export default function CategoryGrid() {
   // New Arrivals ka apna alag section hai
@@ -23,7 +24,7 @@ export default function CategoryGrid() {
               className="group relative block aspect-[4/5] overflow-hidden rounded-xl"
             >
               <div className="h-full w-full transition duration-700 group-hover:scale-105">
-                <ImagePlaceholder alt={c.name} tone={c.tone} />
+                <ImagePlaceholder src={CATEGORY_IMAGES[c.slug]} alt={c.name} tone={c.tone} />
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-brown/80 via-brown/10 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-4 text-cream sm:p-6">

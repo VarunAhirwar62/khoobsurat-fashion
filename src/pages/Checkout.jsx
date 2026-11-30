@@ -213,7 +213,12 @@ export default function Checkout() {
 
           <div className="rounded-xl bg-white p-6">
             <h2 className="mb-4 text-xl">Payment</h2>
-            <PaymentOptions value={payment} onChange={setPayment} onlineEnabled={Boolean(cart.settings?.onlinePaymentsEnabled)} />
+                       <PaymentOptions
+              value={payment}
+              onChange={setPayment}
+              onlineEnabled={Boolean(cart.settings?.onlinePaymentsEnabled)}
+              upiEnabled={Boolean(cart.settings?.upiEnabled && cart.settings?.upiId)}
+            />
           </div>
         </form>
 
@@ -225,6 +230,13 @@ export default function Checkout() {
             total={cart.total}
             loading={cart.loading}
           >
+                        <p className="mt-4 text-xs text-brown-light">
+              By placing this order you agree to our{" "}
+              <Link to="/terms" target="_blank" rel="noopener noreferrer" className="text-gold underline">Terms</Link>,{" "}
+              <Link to="/privacy" target="_blank" rel="noopener noreferrer" className="text-gold underline">Privacy Policy</Link>,{" "}
+              <Link to="/refund-policy" target="_blank" rel="noopener noreferrer" className="text-gold underline">Refund & Exchange Policy</Link> and{" "}
+              <Link to="/shipping-policy" target="_blank" rel="noopener noreferrer" className="text-gold underline">Shipping Policy</Link>.
+            </p>
             {serverError && (
               <p role="alert" className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{serverError}</p>
             )}
@@ -234,7 +246,7 @@ export default function Checkout() {
               disabled={submitting || blocked}
               className="btn-primary mt-5 w-full disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {submitting ? "Placing order..." : "Place Order (Cash on Delivery)"}
+                            {submitting ? "Placing order..." : payment === "upi" ? "Place Order and Pay by UPI" : "Place Order (Cash on Delivery)"}
             </button>
           </OrderSummary>
         </aside>

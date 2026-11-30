@@ -11,6 +11,10 @@ const HELP_LINKS = [
   { name: "My Account", to: "/account" },
   { name: "Wishlist", to: "/wishlist" },
   { name: "Cart", to: "/cart" },
+    { name: "Terms & Conditions", to: "/terms" },
+  { name: "Privacy Policy", to: "/privacy" },
+  { name: "Refund & Exchange", to: "/refund-policy" },
+  { name: "Shipping Policy", to: "/shipping-policy" },
 ];
 
 export default function Footer() {

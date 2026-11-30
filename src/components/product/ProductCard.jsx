@@ -17,9 +17,16 @@ export default function ProductCard({ product }) {
   return (
     <article className="group">
       <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-beige">
-        <Link to={`/product/${product.id}`} aria-label={product.name}>
-          <div className="h-full w-full transition duration-700 group-hover:scale-105">
-            <ImagePlaceholder src={product.images?.[0]} alt={product.name} tone={product.tone} />
+          <Link to={`/product/${product.id}`} aria-label={product.name} className="block h-full w-full">
+          <div className="relative h-full w-full">
+            <div className="h-full w-full transition duration-700 group-hover:scale-105">
+              <ImagePlaceholder src={product.images?.[0]} alt={product.name} tone={product.tone} />
+            </div>
+            {product.images?.[1] && (
+              <div className="absolute inset-0 opacity-0 transition duration-500 group-hover:opacity-100">
+                <ImagePlaceholder src={product.images[1]} alt="" tone={product.tone} />
+              </div>
+            )}
           </div>
         </Link>
 

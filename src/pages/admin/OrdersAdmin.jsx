@@ -83,7 +83,13 @@ export default function OrdersAdmin() {
                   <td className="p-3"><p className="font-medium">{o.orderNumber}</p><p className="text-xs text-brown-light">{dateFormat.format(new Date(o.createdAt))}</p></td>
                   <td className="p-3"><p>{o.customerName}</p><p className="text-xs text-brown-light">{o.customerPhone}</p></td>
                   <td className="p-3">{formatPrice(o.total)}</td>
-                  <td className="p-3 text-xs"><p>{o.paymentMethod === "cod" ? "COD" : "Online"}</p><p className="capitalize text-brown-light">{o.paymentStatus}</p></td>
+                                   <td className="p-3 text-xs">
+                    <p>{{ cod: "COD", upi: "UPI", online: "Online" }[o.paymentMethod] ?? o.paymentMethod}</p>
+                    <p className="capitalize text-brown-light">{o.paymentStatus}</p>
+                    {o.paymentMethod === "upi" && o.paymentStatus === "pending" && o.paymentRef && (
+                      <p className="font-medium text-amber-700">UTR received, verify</p>
+                    )}
+                  </td>
                   <td className="p-3"><OrderStatusBadge status={o.status} /></td>
                   <td className="p-3 text-right"><button type="button" onClick={() => setSelected(o)} className="text-gold underline">View</button></td>
                 </tr>
