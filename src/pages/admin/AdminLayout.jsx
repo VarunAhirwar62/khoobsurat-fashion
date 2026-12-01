@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { LayoutDashboard, ShoppingBag, Package, Tags, CalendarCheck, Star, Settings, Menu, X, Store, LogOut } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
+import { getPendingReviewCount } from "../../services/reviewService";
 import { BRAND } from "../../config/brand";
-import { LayoutDashboard, ShoppingBag, Package, Tags, CalendarCheck, Settings, Menu, X, Store, LogOut } from "lucide-react";
 
 const LINKS = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard, end: true },
@@ -10,10 +11,11 @@ const LINKS = [
   { to: "/admin/products", label: "Products", icon: Package },
   { to: "/admin/categories", label: "Categories", icon: Tags },
   { to: "/admin/bookings", label: "Appointments", icon: CalendarCheck },
+  { to: "/admin/reviews", label: "Reviews", icon: Star, badgeKey: "reviews" },
   { to: "/admin/settings", label: "Settings", icon: Settings },
 ];
 
-function SidebarContent({ user, onLogout }) {
+function SidebarContent({ user, onLogout, badges }) {
   return (
     <div className="flex h-full flex-col">
       <div className="px-5 py-6">
@@ -21,10 +23,13 @@ function SidebarContent({ user, onLogout }) {
         <p className="text-[10px] uppercase tracking-[0.3em] text-beige">Admin</p>
       </div>
       <nav className="flex-1 space-y-1 px-3" aria-label="Admin">
-        {LINKS.map(({ to, label, icon: Icon, end }) => (
+        {LINKS.map(({ to, label, icon: Icon, end, badgeKey }) => (
           <NavLink key={to} to={to} end={end}
             className={({ isActive }) => `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition ${isActive ? "bg-cream/15 text-cream" : "text-beige hover:bg-cream/10"}`}>
             <Icon size={18} /> {label}
+            {badgeKey && badges[badgeKey] > 0 && (
+              <span className="ml-auto rounded-full bg-gold px-2 py-0.5 text-[10px] font-semibold text-white">{badges[badgeKey]}</span>
+            )}
           </NavLink>
         ))}
       </nav>
@@ -42,8 +47,20 @@ export default function AdminLayout() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+  const [pendingReviews, setPendingReviews] = useState(0);
 
   useEffect(() => setOpen(false), [pathname]);
+
+  // Har page badalne par naye pending reviews ka count
+  useEffect(() => {
+    let active = true;
+    getPendingReviewCount().then((n) => active && setPendingReviews(n)).catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [pathname]);
+
+  const badges = { reviews: pendingReviews };
 
   const logout = async () => {
     await signOut();
@@ -53,7 +70,7 @@ export default function AdminLayout() {
   return (
     <div className="min-h-screen bg-cream lg:flex">
       <aside className="hidden w-64 shrink-0 bg-brown lg:block">
-        <div className="sticky top-0 h-screen"><SidebarContent user={user} onLogout={logout} /></div>
+        <div className="sticky top-0 h-screen"><SidebarContent user={user} onLogout={logout} badges={badges} /></div>
       </aside>
 
       <div className="flex-1">
@@ -70,7 +87,7 @@ export default function AdminLayout() {
         <div onClick={() => setOpen(false)} className={`absolute inset-0 bg-brown/50 transition-opacity ${open ? "opacity-100" : "opacity-0"}`} />
         <aside className={`absolute left-0 top-0 h-full w-64 bg-brown transition-transform duration-300 ${open ? "translate-x-0" : "-translate-x-full"}`}>
           <button type="button" onClick={() => setOpen(false)} aria-label="Close admin menu" className="absolute right-3 top-4 p-1 text-cream"><X size={20} /></button>
-          <SidebarContent user={user} onLogout={logout} />
+          <SidebarContent user={user} onLogout={logout} badges={badges} />
         </aside>
       </div>
     </div>

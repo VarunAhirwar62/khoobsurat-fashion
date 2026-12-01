@@ -14,9 +14,14 @@ import ColorSelector from "../components/product/ColorSelector";
 import QuantitySelector from "../components/product/QuantitySelector";
 import WishlistButton from "../components/product/WishlistButton";
 import ProductSection from "../components/home/ProductSection";
+import Seo from "../components/Seo";
+import { useReviews } from "../hooks/useReviews";
+import ReviewsSection from "../components/reviews/ReviewsSection";
+import { StarRating } from "../components/reviews/StarRating";
 
 function ProductDetailView({ product, allProducts }) {
   const { addItem } = useCart();
+  const reviews = useReviews(product.id);
   const [size, setSize] = useState(null);
   const [color, setColor] = useState(null);
   const [qty, setQty] = useState(1);
@@ -44,6 +49,31 @@ function ProductDetailView({ product, allProducts }) {
 
   return (
     <>
+      <Seo
+        title={product.name}
+        description={product.description ? product.description.slice(0, 155) : `${product.name} at Khoobsurat Fashion, Bhopal.`}
+        image={product.images?.[0]}
+        noindex={product.isDemo}
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: product.name,
+          description: product.description || undefined,
+          image: product.images?.length ? product.images : undefined,
+          brand: { "@type": "Brand", name: "Khoobsurat Fashion" },
+          ...(product.price != null && {
+            offers: { "@type": "Offer", priceCurrency: "INR", price: product.price, url: window.location.href },
+          }),
+          ...(reviews.stats?.count > 0 && {
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: reviews.stats.average,
+              reviewCount: reviews.stats.count,
+            },
+          }),
+        }}
+      />
+
       <section className="container-page py-8 sm:py-12">
         <Breadcrumbs
           items={[
@@ -63,6 +93,12 @@ function ProductDetailView({ product, allProducts }) {
                 {product.isDemo && <DemoBadge />}
               </div>
               <h1 className="text-3xl font-semibold sm:text-4xl">{product.name}</h1>
+              {reviews.stats?.count > 0 && (
+                <a href="#reviews" className="mt-2 inline-flex items-center gap-2 text-sm">
+                  <StarRating value={reviews.stats.average} />
+                  <span>{reviews.stats.average.toFixed(1)} ({reviews.stats.count})</span>
+                </a>
+              )}
             </div>
 
             <PriceTag price={product.price} originalPrice={product.originalPrice} isDemo={product.isDemo} large />
@@ -101,6 +137,8 @@ function ProductDetailView({ product, allProducts }) {
         </div>
       </section>
 
+      <ReviewsSection product={product} reviews={reviews} />
+
       {related.length > 0 && (
         <ProductSection
           eyebrow="More to Explore"
@@ -116,7 +154,7 @@ function ProductDetailView({ product, allProducts }) {
 
 export default function ProductDetail() {
   const { id } = useParams();
-  const { products, loading } = useProducts();
+  const { products, loading, error } = useProducts();
   const product = products.find((p) => String(p.id) === id);
 
   if (loading) {
@@ -132,7 +170,15 @@ export default function ProductDetail() {
       </section>
     );
   }
-
+  if (error) {
+    return (
+      <section className="container-page py-24 text-center">
+        <h1 className="text-2xl font-semibold">We could not load this product</h1>
+        <p className="mt-2 text-brown-light">Please check your internet connection and try again.</p>
+        <button type="button" onClick={() => window.location.reload()} className="btn-primary mt-6">Try again</button>
+      </section>
+    );
+  }
   if (!product) {
     return (
       <section className="container-page py-24 text-center">

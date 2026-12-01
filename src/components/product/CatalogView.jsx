@@ -8,6 +8,7 @@ import Breadcrumbs from "../ui/Breadcrumbs";
 import ProductGrid from "./ProductGrid";
 import FilterSidebar from "./FilterSidebar";
 import SortSelect from "./SortSelect";
+import Seo from "../Seo";
 
 export default function CatalogView({ categorySlug }) {
   const { products, loading, error } = useProducts();
@@ -56,6 +57,11 @@ export default function CatalogView({ categorySlug }) {
 
   return (
     <section className="container-page py-8 sm:py-12">
+            <Seo
+        title={search ? `Search: ${search}` : title}
+        description={category ? `Shop ${category.name} at Khoobsurat Fashion, Misrod, Bhopal. ${category.blurb}.` : "Browse sarees, kurtis, women's suits, ethnic wear, party wear and traditional wear at Khoobsurat Fashion."}
+        noindex={Boolean(search)}
+      />
       <Breadcrumbs items={crumbs} />
       <h1 className="text-3xl font-semibold sm:text-4xl">{title}</h1>
       {category && <p className="mt-1 text-sm text-brown-light">{category.blurb}</p>}

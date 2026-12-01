@@ -12,7 +12,7 @@ import { normalizePhone, validateCheckout } from "../utils/validators";
 import FormField, { inputClass } from "../components/ui/FormField";
 import OrderSummary from "../components/checkout/OrderSummary";
 import PaymentOptions from "../components/checkout/PaymentOptions";
-
+import { uuid } from "../utils/uuid";
 const EMPTY = { name: "", email: "", phone: "", line1: "", line2: "", landmark: "", city: "", state: "", pincode: "", notes: "" };
 
 export default function Checkout() {
@@ -27,7 +27,7 @@ export default function Checkout() {
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState("");
   // Ek checkout attempt = ek key. Double click par duplicate order nahi banega.
-  const idempotencyKey = useRef(crypto.randomUUID());
+  const idempotencyKey = useRef(uuid());
 
   // Logged-in customer ki details auto-fill (jo user ne pehle se type kiya wo nahi badalta)
   useEffect(() => {

@@ -24,7 +24,8 @@ export default function PromoBanner() {
             </div>
           </div>
           <div className="min-h-[220px] md:min-h-[360px]">
-            <ImagePlaceholder src={PROMO_IMAGE} alt="Inside the Khoobsurat Fashion store" tone={["#E3CFB4", "#B08D57"]} />
+            <img
+            src="/images/categories/Appointment banner.jpg" alt="Inside the Khoobsurat Fashion store" tone={["#E3CFB4", "#B08D57"]} />
           </div>
         </div>
       </div>

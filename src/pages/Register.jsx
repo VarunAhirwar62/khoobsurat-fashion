@@ -88,6 +88,11 @@ export default function Register() {
         <button type="submit" disabled={submitting} className="btn-primary w-full disabled:opacity-50">
           {submitting ? "Creating account..." : "Create Account"}
         </button>
+                <p className="text-center text-xs text-brown-light">
+          By creating an account you agree to our{" "}
+          <Link to="/terms" target="_blank" rel="noopener noreferrer" className="text-gold underline">Terms</Link> and{" "}
+          <Link to="/privacy" target="_blank" rel="noopener noreferrer" className="text-gold underline">Privacy Policy</Link>.
+        </p>
       </form>
     </AuthCard>
   );

@@ -2,6 +2,7 @@ import { MessageCircle } from "lucide-react";
 import { formatPrice } from "../../utils/pricing";
 import { buildWhatsAppLink } from "../../utils/whatsapp";
 import OrderStatusBadge from "./OrderStatusBadge";
+import { Link } from "react-router-dom";
 
 const dateFormat = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short" });
 
@@ -16,7 +17,9 @@ export default function OrderCard({ order }) {
         <div>
           <h3 className="font-heading text-lg">{order.orderNumber}</h3>
           <p className="text-xs text-brown-light">{dateFormat.format(new Date(order.createdAt))}</p>
-        </div>
+                     {order.status === "delivered" && i.productId && (
+                <Link to={`/product/${i.productId}#reviews`} className="text-xs text-gold underline">Rate and review</Link>
+              )} </div>
         <OrderStatusBadge status={order.status} />
       </header>
 

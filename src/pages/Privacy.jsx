@@ -21,6 +21,7 @@ export default function Privacy() {
             "Account: your name, email address, mobile number (optional) and password. Your password is handled by our login service in protected form; we cannot read it.",
             "Orders: your name, email, mobile number, delivery address, order notes, the items you order, the payment method, and for UPI payments the reference number you submit.",
             "Appointment requests: your name, mobile number, preferred date, what you are looking for, and the category you choose.",
+            "Reviews: your rating, comment and photos, and your name shown as first name and last initial. Reviews are shown publicly on the product page after we approve them. Photos you upload are stored on our storage service.",
             "Cart and wishlist: saved in your browser on your device. If you are logged in, your cart is also saved to your account so you can see it on another device.",
             "Technical data: your browser keeps a login session and your cart in its storage so the website works. We do not use advertising or analytics trackers at present. If that changes, we will update this page.",
           ]}

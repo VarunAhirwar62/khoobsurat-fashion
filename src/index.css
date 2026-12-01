@@ -37,3 +37,7 @@
     @apply btn border border-cream/70 text-cream hover:bg-cream hover:text-brown;
   }
 }
+/* iPhone par chhote input par page apne aap zoom na ho */
+@media (max-width: 767px) {
+  input, select, textarea { font-size: 16px !important; }
+}

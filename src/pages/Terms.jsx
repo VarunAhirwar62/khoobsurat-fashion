@@ -74,8 +74,18 @@ export default function Terms() {
           WhatsApp or by phone. We may ask to change the date or time. There is no charge for requesting an appointment.
         </p>
       </Section>
+            <Section title="8. Customer reviews and photos">
+        <List
+          items={[
+            "You can review a product after your order for it has been delivered. Please write only about your own experience and upload only your own photos of the product.",
+            "Do not post anything abusive, false, unlawful or private (such as phone numbers, addresses or photos of other people, especially children).",
+            "Your review is shown publicly with your first name and last initial, after we approve it. By posting it, you allow us to display it on this website.",
+            "We may hide or remove reviews that break these rules. We do not remove a review only because it is critical.",
+          ]}
+        />
+      </Section>
 
-      <Section title="8. Acceptable use">
+      <Section title="9. Acceptable use">
         <p>You agree not to:</p>
         <List
           items={[
@@ -86,14 +96,14 @@ export default function Terms() {
         />
       </Section>
 
-      <Section title="9. Our content">
+      <Section title="10. Our content">
         <p>
           The name, logo, photographs, text and design of this website belong to {BRAND.name} or are used with permission. You
           may not copy or reuse them without our written permission.
         </p>
       </Section>
 
-      <Section title="10. Our responsibility">
+      <Section title="11. Our responsibility">
         <p>
           We take care to keep the website accurate and available, but it may sometimes be unavailable or contain mistakes. To
           the extent allowed by law, we are not responsible for indirect losses arising from the use of the website, or for
@@ -102,13 +112,13 @@ export default function Terms() {
         </p>
       </Section>
 
-      <Section title="11. Governing law">
+      <Section title="12. Governing law">
         <p>
           These terms are governed by the laws of India. Any dispute will be subject to the courts at {POLICY.jurisdiction}.
         </p>
       </Section>
 
-      <Section title="12. Changes to these terms">
+      <Section title="13. Changes to these terms">
         <p>
           We may update these terms from time to time. The updated version will be shown on this page with the date. Orders
           already placed are governed by the terms that applied when you placed them.

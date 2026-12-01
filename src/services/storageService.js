@@ -1,4 +1,5 @@
 import { supabase } from "../config/supabaseClient";
+import { uuid } from "../utils/uuid";
 
 const BUCKET = "product-images";
 const ALLOWED = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
@@ -11,7 +12,7 @@ export async function uploadProductImage(file) {
   if (!ext) throw new Error("Only JPG, PNG or WebP images are allowed.");
   if (file.size > MAX_BYTES) throw new Error("Image must be 2 MB or smaller.");
 
-  const path = `products/${crypto.randomUUID()}.${ext}`;
+  const path = `products/${uuid()}.${ext}`;
   const { error } = await supabase.storage
     .from(BUCKET)
     .upload(path, file, { contentType: file.type, cacheControl: "31536000", upsert: false });
