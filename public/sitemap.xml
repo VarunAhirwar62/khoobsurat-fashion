@@ -4,6 +4,33 @@
     <loc>https://khoobsurat-fashion.netlify.app/</loc>
   </url>
   <url>
-    <loc>https://netlify.app</loc>
+    <loc>https://khoobsurat-fashion.netlify.app/about</loc>
+  </url>
+  <url>
+    <loc>https://khoobsurat-fashion.netlify.app/contact</loc>
+  </url>
+  <url>
+    <loc>https://khoobsurat-fashion.netlify.app/book-appointment</loc>
+  </url>
+  <url>
+    <loc>https://khoobsurat-fashion.netlify.app/store</loc>
+  </url>
+  <url>
+    <loc>https://khoobsurat-fashion.netlify.app/category/sarees</loc>
+  </url>
+  <url>
+    <loc>https://khoobsurat-fashion.netlify.app/category/kurtis</loc>
+  </url>
+  <url>
+    <loc>https://khoobsurat-fashion.netlify.app/category/party-wear</loc>
+  </url>
+  <url>
+    <loc>https://khoobsurat-fashion.netlify.app/category/traditional-wear</loc>
+  </url>
+  <url>
+    <loc>https://khoobsurat-fashion.netlify.app/category/ethnic-wear</loc>
+  </url>
+  <url>
+    <loc>https://khoobsurat-fashion.netlify.app/login</loc>
   </url>
 </urlset>
